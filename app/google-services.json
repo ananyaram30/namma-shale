@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "449947501975",
+    "project_id": "nammashaale-c4309",
+    "storage_bucket": "nammashaale-c4309.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:449947501975:android:79612ff5413811fdff70d2",
+        "android_client_info": {
+          "package_name": "com.nammashaale"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAF0hblLL7B8K-zRsTJYdmrE_FbQ8Kd_NA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
