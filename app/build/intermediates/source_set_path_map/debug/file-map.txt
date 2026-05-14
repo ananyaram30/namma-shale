@@ -1,63 +1,65 @@
-com.nammashaale.app-startup-runtime-1.1.1-0 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\05cc00abbea35cfea9862748b5f9d28c\transformed\startup-runtime-1.1.1\res
-com.nammashaale.app-ui-geometry-release-1 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\0625c3d8471367fc6cb14c5097a1046e\transformed\ui-geometry-release\res
-com.nammashaale.app-savedstate-ktx-1.2.1-2 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\0b8b9203ee3607256f56fbf2f4bb6b80\transformed\savedstate-ktx-1.2.1\res
-com.nammashaale.app-browser-1.4.0-3 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\1192e7e079cfb6c07f1ad3ac61151729\transformed\browser-1.4.0\res
-com.nammashaale.app-lifecycle-viewmodel-savedstate-2.7.0-4 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\11af86016f3a940dd6cd4d928b148eef\transformed\lifecycle-viewmodel-savedstate-2.7.0\res
-com.nammashaale.app-credentials-play-services-auth-1.2.0-rc01-5 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\1d19712dac4f8c78182006a76a614bd1\transformed\credentials-play-services-auth-1.2.0-rc01\res
-com.nammashaale.app-activity-1.8.2-6 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\1dbd0303285779d226ef4ce473982d61\transformed\activity-1.8.2\res
-com.nammashaale.app-lifecycle-runtime-ktx-2.7.0-7 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\2098bfe3812b5f445a4f41425d7e6bae\transformed\lifecycle-runtime-ktx-2.7.0\res
-com.nammashaale.app-lifecycle-viewmodel-ktx-2.7.0-8 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\27f65662193774c854313ebe6b4411eb\transformed\lifecycle-viewmodel-ktx-2.7.0\res
-com.nammashaale.app-datastore-core-release-9 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\29f367366c195249bca19c993fe904c0\transformed\datastore-core-release\res
-com.nammashaale.app-lifecycle-livedata-core-2.7.0-10 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\2ff13081212aa385b6cd067605a0b7c7\transformed\lifecycle-livedata-core-2.7.0\res
-com.nammashaale.app-play-services-basement-18.9.0-11 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\301eec88dfe3a063463755dae2098223\transformed\play-services-basement-18.9.0\res
-com.nammashaale.app-lifecycle-viewmodel-2.7.0-12 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\30483e363afce771100bb1950e92d9f6\transformed\lifecycle-viewmodel-2.7.0\res
-com.nammashaale.app-ui-tooling-preview-release-13 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\36b12542779e2b13663af2b81c890166\transformed\ui-tooling-preview-release\res
-com.nammashaale.app-datastore-preferences-core-release-14 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\385c90ccd026a32b1a416f02ee5521f8\transformed\datastore-preferences-core-release\res
-com.nammashaale.app-material-ripple-release-15 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\3a55c4a345f45d71f622530f02188074\transformed\material-ripple-release\res
-com.nammashaale.app-datastore-release-16 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\40ac99ca07834a122a5e3a38237fa315\transformed\datastore-release\res
-com.nammashaale.app-core-runtime-2.2.0-17 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\412b2524f4083fc11eda6cb4151f7798\transformed\core-runtime-2.2.0\res
-com.nammashaale.app-runtime-release-18 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\41bdede8a468f6028f9f3881fb028564\transformed\runtime-release\res
-com.nammashaale.app-animation-core-release-19 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\44770ca6cc05c6ede63d04c108c9ce96\transformed\animation-core-release\res
-com.nammashaale.app-emoji2-1.3.0-20 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\4ed8f53c45b0e08835d5183f5acbf0cf\transformed\emoji2-1.3.0\res
-com.nammashaale.app-ui-tooling-release-21 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\52e2e67bcdc52ab917762894c2bc14f8\transformed\ui-tooling-release\res
-com.nammashaale.app-datastore-preferences-release-22 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\5438c3b7a20a9062319e0b49908bdf36\transformed\datastore-preferences-release\res
-com.nammashaale.app-lifecycle-livedata-core-ktx-2.7.0-23 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\54faacfa2a2610b5332571a0ca7c8106\transformed\lifecycle-livedata-core-ktx-2.7.0\res
-com.nammashaale.app-material-icons-extended-release-24 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\5b1453b4c8ed74ea622b80ccce4b25bc\transformed\material-icons-extended-release\res
-com.nammashaale.app-savedstate-1.2.1-25 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\68a82d599de0e47f6fc4c99522482f4e\transformed\savedstate-1.2.1\res
-com.nammashaale.app-profileinstaller-1.3.0-26 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\6da265f4b77c2f3ac2acfa06a6514a0b\transformed\profileinstaller-1.3.0\res
-com.nammashaale.app-activity-compose-1.8.2-27 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\6ef72d5f6dead1b01a2a4f42d3d3f682\transformed\activity-compose-1.8.2\res
-com.nammashaale.app-lifecycle-runtime-2.7.0-28 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\6ff8fafc5ac1e7a6f97df84636ccd474\transformed\lifecycle-runtime-2.7.0\res
-com.nammashaale.app-runtime-saveable-release-29 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\79c5c9626b2397f94b8abd3df26fee23\transformed\runtime-saveable-release\res
-com.nammashaale.app-foundation-release-30 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\7e3591afe4b686f9b5c6494ff4521a4c\transformed\foundation-release\res
-com.nammashaale.app-ads-adservices-1.1.0-beta11-31 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\88a2346d621ec28f8e8ac758dd5e04e5\transformed\ads-adservices-1.1.0-beta11\res
-com.nammashaale.app-lifecycle-livedata-2.7.0-32 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\9275bd2bfb5cb756471e4892e6d3a174\transformed\lifecycle-livedata-2.7.0\res
-com.nammashaale.app-core-common-2.0.3-33 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\977e0ccd67b046241d05f2aa4c28b0b4\transformed\core-common-2.0.3\res
-com.nammashaale.app-ui-unit-release-34 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\a7e9bea42759a19aea48672a66ab82b5\transformed\ui-unit-release\res
-com.nammashaale.app-firebase-common-22.0.1-35 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\a81ffddbcef8ff0eea62603fe2ad04de\transformed\firebase-common-22.0.1\res
-com.nammashaale.app-customview-poolingcontainer-1.0.0-36 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\ab77ae8bbd9ab10407d55faca395adfc\transformed\customview-poolingcontainer-1.0.0\res
-com.nammashaale.app-material-icons-core-release-37 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\ae07e7570a4f344e61caa5752d842b86\transformed\material-icons-core-release\res
-com.nammashaale.app-ui-graphics-release-38 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\b69d3be6398bd1efd9dbca5fcef9a74e\transformed\ui-graphics-release\res
-com.nammashaale.app-lifecycle-process-2.7.0-39 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\bb8557be61b3d878ea48969d9c3a1ff9\transformed\lifecycle-process-2.7.0\res
-com.nammashaale.app-activity-ktx-1.8.2-40 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\c49bb3cfa5b1a4c7f0b395f507b8d2c9\transformed\activity-ktx-1.8.2\res
-com.nammashaale.app-credentials-1.2.0-rc01-41 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\c99d595c614a54718efac47c9fe6adef\transformed\credentials-1.2.0-rc01\res
-com.nammashaale.app-foundation-layout-release-42 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\d29c218c171cb639baccf8fc8be174cd\transformed\foundation-layout-release\res
-com.nammashaale.app-ui-tooling-data-release-43 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\d516411934b47941082e0a94b4a2f268\transformed\ui-tooling-data-release\res
-com.nammashaale.app-ads-adservices-java-1.1.0-beta11-44 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\dfc7e98c9acbaa8ab4a748e23e6ab9ea\transformed\ads-adservices-java-1.1.0-beta11\res
-com.nammashaale.app-ui-text-release-45 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\e4dab1eff45111ae5dc24c4dae368e66\transformed\ui-text-release\res
-com.nammashaale.app-ui-util-release-46 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\e6eaf2290c687cb6888d6e602f8b674e\transformed\ui-util-release\res
-com.nammashaale.app-play-services-auth-20.7.0-47 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\e7d0c2b7b202f6f762288523fbcc9cd1\transformed\play-services-auth-20.7.0\res
-com.nammashaale.app-material-release-48 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\eacb08a6734ce7adda26bbe47934887d\transformed\material-release\res
-com.nammashaale.app-core-ktx-1.12.0-49 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\ec3aa15701592b1dde34281cdc1b1a71\transformed\core-ktx-1.12.0\res
-com.nammashaale.app-core-1.12.0-50 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\f678e523ba7a3129e16879ef09298de1\transformed\core-1.12.0\res
-com.nammashaale.app-annotation-experimental-1.4.0-51 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\f70d5185d5420c99129a7d49a1e6a386\transformed\annotation-experimental-1.4.0\res
-com.nammashaale.app-play-services-base-18.9.0-52 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\fbe2822a19932783fa79e68314706269\transformed\play-services-base-18.9.0\res
-com.nammashaale.app-material3-release-53 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\fcb32e754550e7e648172b583bdc46db\transformed\material3-release\res
-com.nammashaale.app-animation-release-54 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\fef6bfaa61fa80a76a4b62fe7c801d90\transformed\animation-release\res
-com.nammashaale.app-ui-release-55 C:\Users\Adithi Shridhara\.gradle\caches\transforms-3\ff4a51c339e82c71ae3a7136c483ac46\transformed\ui-release\res
-com.nammashaale.app-res-56 C:\Users\Adithi Shridhara\Downloads\NammaShaaleFinalFirebase\app\build\generated\res\processDebugGoogleServices
-com.nammashaale.app-resValues-57 C:\Users\Adithi Shridhara\Downloads\NammaShaaleFinalFirebase\app\build\generated\res\resValues\debug
-com.nammashaale.app-mergeDebugResources-58 C:\Users\Adithi Shridhara\Downloads\NammaShaaleFinalFirebase\app\build\intermediates\incremental\debug\mergeDebugResources\merged.dir
-com.nammashaale.app-mergeDebugResources-59 C:\Users\Adithi Shridhara\Downloads\NammaShaaleFinalFirebase\app\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir
-com.nammashaale.app-merged_res-60 C:\Users\Adithi Shridhara\Downloads\NammaShaaleFinalFirebase\app\build\intermediates\merged_res\debug
-com.nammashaale.app-debug-61 C:\Users\Adithi Shridhara\Downloads\NammaShaaleFinalFirebase\app\src\debug\res
-com.nammashaale.app-main-62 C:\Users\Adithi Shridhara\Downloads\NammaShaaleFinalFirebase\app\src\main\res
+com.nammashaale.app-firebase-common-21.0.0-0 C:\Users\Dell\.gradle\caches\transforms-3\04d897667c39f08d2c612e6c08f80eb6\transformed\firebase-common-21.0.0\res
+com.nammashaale.app-startup-runtime-1.1.1-1 C:\Users\Dell\.gradle\caches\transforms-3\05cc00abbea35cfea9862748b5f9d28c\transformed\startup-runtime-1.1.1\res
+com.nammashaale.app-ui-geometry-release-2 C:\Users\Dell\.gradle\caches\transforms-3\0625c3d8471367fc6cb14c5097a1046e\transformed\ui-geometry-release\res
+com.nammashaale.app-savedstate-ktx-1.2.1-3 C:\Users\Dell\.gradle\caches\transforms-3\0b8b9203ee3607256f56fbf2f4bb6b80\transformed\savedstate-ktx-1.2.1\res
+com.nammashaale.app-play-services-base-18.0.1-4 C:\Users\Dell\.gradle\caches\transforms-3\0e7229072d8b6431e5a5d036eb627ca8\transformed\play-services-base-18.0.1\res
+com.nammashaale.app-browser-1.4.0-5 C:\Users\Dell\.gradle\caches\transforms-3\1192e7e079cfb6c07f1ad3ac61151729\transformed\browser-1.4.0\res
+com.nammashaale.app-lifecycle-viewmodel-savedstate-2.7.0-6 C:\Users\Dell\.gradle\caches\transforms-3\11af86016f3a940dd6cd4d928b148eef\transformed\lifecycle-viewmodel-savedstate-2.7.0\res
+com.nammashaale.app-credentials-play-services-auth-1.2.0-rc01-7 C:\Users\Dell\.gradle\caches\transforms-3\1d19712dac4f8c78182006a76a614bd1\transformed\credentials-play-services-auth-1.2.0-rc01\res
+com.nammashaale.app-activity-1.8.2-8 C:\Users\Dell\.gradle\caches\transforms-3\1dbd0303285779d226ef4ce473982d61\transformed\activity-1.8.2\res
+com.nammashaale.app-lifecycle-runtime-ktx-2.7.0-9 C:\Users\Dell\.gradle\caches\transforms-3\2098bfe3812b5f445a4f41425d7e6bae\transformed\lifecycle-runtime-ktx-2.7.0\res
+com.nammashaale.app-lifecycle-viewmodel-ktx-2.7.0-10 C:\Users\Dell\.gradle\caches\transforms-3\27f65662193774c854313ebe6b4411eb\transformed\lifecycle-viewmodel-ktx-2.7.0\res
+com.nammashaale.app-lifecycle-runtime-compose-2.7.0-11 C:\Users\Dell\.gradle\caches\transforms-3\2a68b85580235a248a8142fc4fcb1089\transformed\lifecycle-runtime-compose-2.7.0\res
+com.nammashaale.app-sqlite-2.4.0-12 C:\Users\Dell\.gradle\caches\transforms-3\2d79cdbc5095b6f0eb1d27e2f8428f08\transformed\sqlite-2.4.0\res
+com.nammashaale.app-lifecycle-livedata-core-2.7.0-13 C:\Users\Dell\.gradle\caches\transforms-3\2ff13081212aa385b6cd067605a0b7c7\transformed\lifecycle-livedata-core-2.7.0\res
+com.nammashaale.app-lifecycle-viewmodel-2.7.0-14 C:\Users\Dell\.gradle\caches\transforms-3\30483e363afce771100bb1950e92d9f6\transformed\lifecycle-viewmodel-2.7.0\res
+com.nammashaale.app-ui-tooling-preview-release-15 C:\Users\Dell\.gradle\caches\transforms-3\36b12542779e2b13663af2b81c890166\transformed\ui-tooling-preview-release\res
+com.nammashaale.app-material-ripple-release-16 C:\Users\Dell\.gradle\caches\transforms-3\3a55c4a345f45d71f622530f02188074\transformed\material-ripple-release\res
+com.nammashaale.app-core-runtime-2.2.0-17 C:\Users\Dell\.gradle\caches\transforms-3\412b2524f4083fc11eda6cb4151f7798\transformed\core-runtime-2.2.0\res
+com.nammashaale.app-runtime-release-18 C:\Users\Dell\.gradle\caches\transforms-3\41bdede8a468f6028f9f3881fb028564\transformed\runtime-release\res
+com.nammashaale.app-animation-core-release-19 C:\Users\Dell\.gradle\caches\transforms-3\44770ca6cc05c6ede63d04c108c9ce96\transformed\animation-core-release\res
+com.nammashaale.app-play-services-measurement-api-22.0.2-20 C:\Users\Dell\.gradle\caches\transforms-3\4bc85379d02792255a813a8edb9e1561\transformed\play-services-measurement-api-22.0.2\res
+com.nammashaale.app-emoji2-1.3.0-21 C:\Users\Dell\.gradle\caches\transforms-3\4ed8f53c45b0e08835d5183f5acbf0cf\transformed\emoji2-1.3.0\res
+com.nammashaale.app-ui-tooling-release-22 C:\Users\Dell\.gradle\caches\transforms-3\52e2e67bcdc52ab917762894c2bc14f8\transformed\ui-tooling-release\res
+com.nammashaale.app-lifecycle-livedata-core-ktx-2.7.0-23 C:\Users\Dell\.gradle\caches\transforms-3\54faacfa2a2610b5332571a0ca7c8106\transformed\lifecycle-livedata-core-ktx-2.7.0\res
+com.nammashaale.app-material-icons-extended-release-24 C:\Users\Dell\.gradle\caches\transforms-3\5b1453b4c8ed74ea622b80ccce4b25bc\transformed\material-icons-extended-release\res
+com.nammashaale.app-play-services-basement-18.4.0-25 C:\Users\Dell\.gradle\caches\transforms-3\5d22b792fdf93314f04f83b37235d9da\transformed\play-services-basement-18.4.0\res
+com.nammashaale.app-lifecycle-viewmodel-compose-2.7.0-26 C:\Users\Dell\.gradle\caches\transforms-3\63078b0d5d5ccd43b360a16104ab1f36\transformed\lifecycle-viewmodel-compose-2.7.0\res
+com.nammashaale.app-savedstate-1.2.1-27 C:\Users\Dell\.gradle\caches\transforms-3\68a82d599de0e47f6fc4c99522482f4e\transformed\savedstate-1.2.1\res
+com.nammashaale.app-profileinstaller-1.3.0-28 C:\Users\Dell\.gradle\caches\transforms-3\6da265f4b77c2f3ac2acfa06a6514a0b\transformed\profileinstaller-1.3.0\res
+com.nammashaale.app-activity-compose-1.8.2-29 C:\Users\Dell\.gradle\caches\transforms-3\6ef72d5f6dead1b01a2a4f42d3d3f682\transformed\activity-compose-1.8.2\res
+com.nammashaale.app-lifecycle-runtime-2.7.0-30 C:\Users\Dell\.gradle\caches\transforms-3\6ff8fafc5ac1e7a6f97df84636ccd474\transformed\lifecycle-runtime-2.7.0\res
+com.nammashaale.app-ads-adservices-java-1.0.0-beta05-31 C:\Users\Dell\.gradle\caches\transforms-3\78d1ecfc70f7820fd4c6dcbf59806fab\transformed\ads-adservices-java-1.0.0-beta05\res
+com.nammashaale.app-runtime-saveable-release-32 C:\Users\Dell\.gradle\caches\transforms-3\79c5c9626b2397f94b8abd3df26fee23\transformed\runtime-saveable-release\res
+com.nammashaale.app-ads-adservices-1.0.0-beta05-33 C:\Users\Dell\.gradle\caches\transforms-3\79dc63af191811c662ffe6c691c0d1f9\transformed\ads-adservices-1.0.0-beta05\res
+com.nammashaale.app-foundation-release-34 C:\Users\Dell\.gradle\caches\transforms-3\7e3591afe4b686f9b5c6494ff4521a4c\transformed\foundation-release\res
+com.nammashaale.app-sqlite-framework-2.4.0-35 C:\Users\Dell\.gradle\caches\transforms-3\8c20ac9034448f0d51eb0a47b86b8ddf\transformed\sqlite-framework-2.4.0\res
+com.nammashaale.app-lifecycle-livedata-2.7.0-36 C:\Users\Dell\.gradle\caches\transforms-3\9275bd2bfb5cb756471e4892e6d3a174\transformed\lifecycle-livedata-2.7.0\res
+com.nammashaale.app-ui-unit-release-37 C:\Users\Dell\.gradle\caches\transforms-3\a7e9bea42759a19aea48672a66ab82b5\transformed\ui-unit-release\res
+com.nammashaale.app-customview-poolingcontainer-1.0.0-38 C:\Users\Dell\.gradle\caches\transforms-3\ab77ae8bbd9ab10407d55faca395adfc\transformed\customview-poolingcontainer-1.0.0\res
+com.nammashaale.app-material-icons-core-release-39 C:\Users\Dell\.gradle\caches\transforms-3\ae07e7570a4f344e61caa5752d842b86\transformed\material-icons-core-release\res
+com.nammashaale.app-ui-graphics-release-40 C:\Users\Dell\.gradle\caches\transforms-3\b69d3be6398bd1efd9dbca5fcef9a74e\transformed\ui-graphics-release\res
+com.nammashaale.app-lifecycle-process-2.7.0-41 C:\Users\Dell\.gradle\caches\transforms-3\bb8557be61b3d878ea48969d9c3a1ff9\transformed\lifecycle-process-2.7.0\res
+com.nammashaale.app-room-ktx-2.6.1-42 C:\Users\Dell\.gradle\caches\transforms-3\bd6e3ecc3d2ca7bd3a07f15ef1c0f6a8\transformed\room-ktx-2.6.1\res
+com.nammashaale.app-room-runtime-2.6.1-43 C:\Users\Dell\.gradle\caches\transforms-3\c1f9624a36ad461a66ffd6728e5c5bfc\transformed\room-runtime-2.6.1\res
+com.nammashaale.app-activity-ktx-1.8.2-44 C:\Users\Dell\.gradle\caches\transforms-3\c49bb3cfa5b1a4c7f0b395f507b8d2c9\transformed\activity-ktx-1.8.2\res
+com.nammashaale.app-credentials-1.2.0-rc01-45 C:\Users\Dell\.gradle\caches\transforms-3\c99d595c614a54718efac47c9fe6adef\transformed\credentials-1.2.0-rc01\res
+com.nammashaale.app-foundation-layout-release-46 C:\Users\Dell\.gradle\caches\transforms-3\d29c218c171cb639baccf8fc8be174cd\transformed\foundation-layout-release\res
+com.nammashaale.app-ui-tooling-data-release-47 C:\Users\Dell\.gradle\caches\transforms-3\d516411934b47941082e0a94b4a2f268\transformed\ui-tooling-data-release\res
+com.nammashaale.app-ui-text-release-48 C:\Users\Dell\.gradle\caches\transforms-3\e4dab1eff45111ae5dc24c4dae368e66\transformed\ui-text-release\res
+com.nammashaale.app-ui-util-release-49 C:\Users\Dell\.gradle\caches\transforms-3\e6eaf2290c687cb6888d6e602f8b674e\transformed\ui-util-release\res
+com.nammashaale.app-play-services-auth-20.7.0-50 C:\Users\Dell\.gradle\caches\transforms-3\e7d0c2b7b202f6f762288523fbcc9cd1\transformed\play-services-auth-20.7.0\res
+com.nammashaale.app-material-release-51 C:\Users\Dell\.gradle\caches\transforms-3\eacb08a6734ce7adda26bbe47934887d\transformed\material-release\res
+com.nammashaale.app-core-ktx-1.12.0-52 C:\Users\Dell\.gradle\caches\transforms-3\ec3aa15701592b1dde34281cdc1b1a71\transformed\core-ktx-1.12.0\res
+com.nammashaale.app-core-1.12.0-53 C:\Users\Dell\.gradle\caches\transforms-3\f678e523ba7a3129e16879ef09298de1\transformed\core-1.12.0\res
+com.nammashaale.app-annotation-experimental-1.4.0-54 C:\Users\Dell\.gradle\caches\transforms-3\f70d5185d5420c99129a7d49a1e6a386\transformed\annotation-experimental-1.4.0\res
+com.nammashaale.app-material3-release-55 C:\Users\Dell\.gradle\caches\transforms-3\fcb32e754550e7e648172b583bdc46db\transformed\material3-release\res
+com.nammashaale.app-animation-release-56 C:\Users\Dell\.gradle\caches\transforms-3\fef6bfaa61fa80a76a4b62fe7c801d90\transformed\animation-release\res
+com.nammashaale.app-ui-release-57 C:\Users\Dell\.gradle\caches\transforms-3\ff4a51c339e82c71ae3a7136c483ac46\transformed\ui-release\res
+com.nammashaale.app-res-58 C:\Users\Dell\StudioProjects\NammaShaale\app\build\generated\res\processDebugGoogleServices
+com.nammashaale.app-resValues-59 C:\Users\Dell\StudioProjects\NammaShaale\app\build\generated\res\resValues\debug
+com.nammashaale.app-mergeDebugResources-60 C:\Users\Dell\StudioProjects\NammaShaale\app\build\intermediates\incremental\debug\mergeDebugResources\merged.dir
+com.nammashaale.app-mergeDebugResources-61 C:\Users\Dell\StudioProjects\NammaShaale\app\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir
+com.nammashaale.app-merged_res-62 C:\Users\Dell\StudioProjects\NammaShaale\app\build\intermediates\merged_res\debug
+com.nammashaale.app-debug-63 C:\Users\Dell\StudioProjects\NammaShaale\app\src\debug\res
+com.nammashaale.app-main-64 C:\Users\Dell\StudioProjects\NammaShaale\app\src\main\res

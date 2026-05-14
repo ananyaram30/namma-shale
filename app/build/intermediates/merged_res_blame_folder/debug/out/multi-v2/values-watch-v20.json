@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.nammashaale.app-mergeDebugResources-59:/values-watch-v20/values-watch-v20.xml",
+            "outputFile": "com.nammashaale.app-mergeDebugResources-61:/values-watch-v20/values-watch-v20.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Adithi Shridhara\\.gradle\\caches\\transforms-3\\e7d0c2b7b202f6f762288523fbcc9cd1\\transformed\\play-services-auth-20.7.0\\res\\values-watch-v20\\values.xml",
+                    "source": "C:\\Users\\Dell\\.gradle\\caches\\transforms-3\\e7d0c2b7b202f6f762288523fbcc9cd1\\transformed\\play-services-auth-20.7.0\\res\\values-watch-v20\\values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11",
                         "startColumns": "0,0,0,0,0,0,0,0",

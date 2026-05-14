@@ -11,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -27,10 +28,24 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nammashaale.ui.theme.Emerald500
+import com.nammashaale.ui.theme.Amber500
+import com.nammashaale.ui.theme.Rose500
 import com.nammashaale.ui.theme.NammaShaaleTheme
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.text.font.FontStyle
 import java.util.Calendar
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.room.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.launch
+import androidx.lifecycle.viewModelScope
+import androidx.compose.runtime.collectAsState
 import android.Manifest
 import android.content.pm.PackageManager
 import android.util.Log
@@ -45,8 +60,6 @@ import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.analytics.FirebaseAnalytics
-import com.google.firebase.analytics.analytics
-import com.google.firebase.Firebase
 
 class MainActivity : ComponentActivity() {
     private val cameraPermissionLauncher =
@@ -58,20 +71,11 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-    private lateinit var analytics: FirebaseAnalytics
+    private lateinit var firebaseAnalytics: FirebaseAnalytics
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
-        // Initialize Firebase directly here
-        try {
-            FirebaseApp.initializeApp(this)
-            analytics = Firebase.analytics
-            Log.d("FirebaseSetup", "Firebase initialized successfully")
-        } catch (e: Exception) {
-            Log.e("FirebaseSetup", "Failed to initialize Firebase: ${e.message}")
-        }
-
         if (
             ContextCompat.checkSelfPermission(
                 this,
@@ -85,23 +89,16 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             NammaShaaleTheme {
-                NammaShaaleApp(
-                    onEvent = { eventName ->
-                        try {
-                            analytics.logEvent(eventName, null)
-                        } catch (e: Exception) {
-                            Log.e("FirebaseEvent", "Failed to log event")
-                        }
-                    }
-                )
+                NammaShaaleApp()
             }
         }
     }
 }
 
+@Entity(tableName = "assets")
 data class Asset(
+    @PrimaryKey val serial: String = "",
     val name: String = "",
-    val serial: String = "",
     val category: String = "",
     val status: String = "",
     val specificIssue: String = "",
@@ -109,15 +106,91 @@ data class Asset(
     val eta: String = "2 Days"
 )
 
-fun syncAssetToFirestore(asset: Asset) {
-    try {
-        val db = FirebaseFirestore.getInstance()
-        db.collection("assets").document(asset.serial).set(asset)
-            .addOnSuccessListener { Log.d("Firestore", "Asset successfully written to console!") }
-            .addOnFailureListener { e -> Log.w("Firestore", "Error writing document", e) }
-    } catch (e: Exception) {
-        Log.e("Firestore", "Firestore error: ${e.message}")
+@Dao
+interface AssetDao {
+    @Query("SELECT * FROM assets")
+    fun getAllAssets(): Flow<List<Asset>>
+
+    @Query("SELECT * FROM assets LIMIT 1")
+    suspend fun getAllAssetsOnce(): List<Asset>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAsset(asset: Asset)
+
+    @Update
+    suspend fun updateAsset(asset: Asset)
+
+    @Delete
+    suspend fun deleteAsset(asset: Asset)
+}
+
+@Database(entities = [Asset::class], version = 1)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun assetDao(): AssetDao
+
+    companion object {
+        @Volatile
+        private var INSTANCE: AppDatabase? = null
+
+        fun getDatabase(context: android.content.Context): AppDatabase {
+            return INSTANCE ?: synchronized(this) {
+                val instance = Room.databaseBuilder(
+                    context.applicationContext,
+                    AppDatabase::class.java,
+                    "namma_shaale_db"
+                ).fallbackToDestructiveMigration().build()
+                INSTANCE = instance
+                instance
+            }
+        }
     }
+}
+
+class AssetViewModel(application: android.app.Application) : androidx.lifecycle.AndroidViewModel(application) {
+    private val db = AppDatabase.getDatabase(application)
+    private val dao = db.assetDao()
+    
+    val allAssets = dao.getAllAssets().stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = emptyList()
+    )
+
+    init {
+        // Seed data in a background thread once
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val current = dao.getAllAssetsOnce()
+            if (current.isEmpty()) {
+                listOf(
+                    Asset("LAB-MIC-01", "Microscope #1", "LAB", "Working"),
+                    Asset("SPRT-FB-01", "Football (Pack of 5)", "SPORTS", "Needs Repair", "Est: 3 days | By: Mr. Ramesh (SDMC)"),
+                    Asset("LAB-CHM-05", "Chemistry Set", "LAB", "Working"),
+                    Asset("TAB-LEN-12", "Lenovo Tablet", "TABLETS", "Broken", "Est: 7 days | By: Authorized Service Center")
+                ).forEach { dao.insertAsset(it) }
+            }
+        }
+    }
+
+    fun addAsset(asset: Asset) {
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { dao.insertAsset(asset) }
+    }
+
+    fun updateAsset(asset: Asset) {
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) { dao.updateAsset(asset) }
+    }
+}
+
+// Better ViewModel Factory / simple usage in Compose
+class AssetViewModelFactory(private val application: android.app.Application) : androidx.lifecycle.ViewModelProvider.Factory {
+    @Suppress("UNCHECKED_CAST")
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        return AssetViewModel(application) as T
+    }
+}
+
+fun syncAssetToFirestore(asset: Asset) {
+    // Local Demo: Sync to cloud disabled to ensure zero-error runtime
+    Log.d("DemoMode", "Asset sync triggered for: ${asset.name}")
 }
 
 sealed class Screen {
@@ -143,51 +216,18 @@ data class ChatMessage(
 )
 
 @Composable
-fun NammaShaaleApp(onEvent: (String) -> Unit = {}) {
+fun NammaShaaleApp() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val viewModel: AssetViewModel = viewModel(
+        factory = AssetViewModelFactory(context.applicationContext as android.app.Application)
+    )
+    val assets by viewModel.allAssets.collectAsState()
+
     var currentScreen by remember { mutableStateOf<Screen>(Screen.Login) }
     var userRole by remember { mutableStateOf("Teacher") }
     var successMessage by remember { mutableStateOf<String?>(null) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var isLoading by remember { mutableStateOf(false) }
-
-    val auth = remember { FirebaseAuth.getInstance() }
-    val db = remember { FirebaseFirestore.getInstance() }
-
-    val assets = remember {
-        mutableStateListOf(
-            Asset("Microscope #1", "LAB-MIC-01", "LAB", "Working"),
-            Asset("Football (Pack of 5)", "SPRT-FB-01", "SPORTS", "Needs Repair", "Est: 3 days | By: Mr. Ramesh (SDMC)"),
-            Asset("Chemistry Set", "LAB-CHM-05", "LAB", "Working"),
-            Asset("Lenovo Tablet", "TAB-LEN-12", "TABLETS", "Broken", "Est: 7 days | By: Authorized Service Center"),
-            Asset("Cricket Kit", "SPRT-CK-02", "SPORTS", "Working"),
-            Asset("Projector", "OTH-PRO-01", "OTHER", "Working"),
-            Asset("Beaker Set", "LAB-BKR-03", "LAB", "Working"),
-            Asset("Samsung Tab S5", "TAB-SAM-08", "TABLETS", "Working"),
-            Asset("Math Geometry Set", "OTH-GEO-02", "OTHER", "Needs Repair", "Est: 2 days | By: Local Carpenter"),
-            Asset("Badminton Racket", "SPRT-BR-05", "SPORTS", "Working")
-        )
-    }
-
-    // Dynamic connection to Firebase Console
-    LaunchedEffect(Unit) {
-        try {
-            db.collection("assets").addSnapshotListener { snapshot, e ->
-                if (e != null || snapshot == null) return@addSnapshotListener
-                
-                val firestoreAssets = snapshot.toObjects(Asset::class.java)
-                for (fa in firestoreAssets) {
-                    val index = assets.indexOfFirst { it.serial == fa.serial }
-                    if (index != -1) {
-                        assets[index] = fa
-                    } else {
-                        assets.add(0, fa)
-                    }
-                }
-            }
-        } catch (e: Exception) {
-            Log.e("FirestoreListen", "Could not listen to Firestore: ${e.message}")
-        }
-    }
 
     when (val screen = currentScreen) {
         is Screen.Login -> LoginScreen(
@@ -196,53 +236,11 @@ fun NammaShaaleApp(onEvent: (String) -> Unit = {}) {
                     errorMessage = "Please enter both username and password"
                     return@LoginScreen
                 }
+                // Simulated Login for demo
                 isLoading = true
-                errorMessage = null
-                val email = if (username.contains("@")) username else "$username@nammashaale.com"
-                
-                // Existence check: Search by username or email in Firestore
-                db.collection("users").whereEqualTo("username", username).get()
-                    .addOnSuccessListener { docsByUsername ->
-                        if (docsByUsername.isEmpty) {
-                            db.collection("users").whereEqualTo("email", email).get()
-                                .addOnSuccessListener { docsByEmail ->
-                                    if (docsByEmail.isEmpty) {
-                                        errorMessage = "User does not exist. Please register first"
-                                        isLoading = false
-                                    } else {
-                                        val userData = docsByEmail.documents[0]
-                                        performLogin(auth, db, userData.getString("email") ?: email, password, { newRole ->
-                                            userRole = newRole
-                                            currentScreen = Screen.Dashboard
-                                            onEvent("user_login")
-                                            isLoading = false
-                                        }, { err ->
-                                            errorMessage = err
-                                            isLoading = false
-                                        })
-                                    }
-                                }
-                                .addOnFailureListener {
-                                    errorMessage = "Network error. Please try again."
-                                    isLoading = false
-                                }
-                        } else {
-                            val userData = docsByUsername.documents[0]
-                            performLogin(auth, db, userData.getString("email") ?: email, password, { newRole ->
-                                userRole = newRole
-                                currentScreen = Screen.Dashboard
-                                onEvent("user_login")
-                                isLoading = false
-                            }, { err ->
-                                errorMessage = err
-                                isLoading = false
-                            })
-                        }
-                    }
-                    .addOnFailureListener {
-                        errorMessage = "Connection failed. Please check internet."
-                        isLoading = false
-                    }
+                userRole = role
+                currentScreen = Screen.Dashboard
+                isLoading = false
             },
             onRegisterClick = { 
                 errorMessage = null
@@ -258,48 +256,14 @@ fun NammaShaaleApp(onEvent: (String) -> Unit = {}) {
             }
         )
         is Screen.Register -> RegistrationScreen(
-            onCreateAccount = { fullName, username, password, role ->
+            onCreateAccount = { fullName, username, password, _ ->
                 if (fullName.isBlank() || username.isBlank() || password.isBlank()) {
                     errorMessage = "All fields are required"
                     return@RegistrationScreen
                 }
-                isLoading = true
-                errorMessage = null
-                val email = if (username.contains("@")) username else "$username@nammashaale.com"
-                
-                auth.createUserWithEmailAndPassword(email, password)
-                    .addOnCompleteListener { task ->
-                        if (task.isSuccessful) {
-                            val userId = auth.currentUser?.uid ?: ""
-                            val userMap = hashMapOf(
-                                "fullName" to fullName,
-                                "username" to username,
-                                "email" to email,
-                                "role" to role,
-                                "uid" to userId,
-                                "createdAt" to Timestamp.now()
-                            )
-                            db.collection("users").document(userId).set(userMap)
-                                .addOnSuccessListener {
-                                    successMessage = "Registration as ${role.lowercase()} successful!"
-                                    currentScreen = Screen.Login
-                                    onEvent("user_register")
-                                    isLoading = false
-                                }
-                                .addOnFailureListener {
-                                    errorMessage = "Account created, but database sync failed."
-                                    isLoading = false
-                                }
-                        } else {
-                            val e = task.exception
-                            errorMessage = when {
-                                e is FirebaseAuthUserCollisionException -> "The email address is already in use by another account. Please login."
-                                e?.message?.contains("API key not valid", ignoreCase = true) == true -> "Internal error: Invalid configuration."
-                                else -> e?.localizedMessage ?: "Registration failed."
-                            }
-                            isLoading = false
-                        }
-                    }
+                // Simulated Registration for demo
+                successMessage = "Registration successful!"
+                currentScreen = Screen.Login
             },
             onSignInClick = { 
                 errorMessage = null
@@ -315,16 +279,13 @@ fun NammaShaaleApp(onEvent: (String) -> Unit = {}) {
             onNavigate = { currentScreen = it },
             assets = assets,
             onAssetAdded = { newAsset ->
-                assets.add(0, newAsset)
-                syncAssetToFirestore(newAsset) // Update console dynamically
+                viewModel.addAsset(newAsset)
                 successMessage = "Asset added successfully!"
-                onEvent("asset_added")
             },
             onLogout = {
-                auth.signOut()
                 currentScreen = Screen.Login
-                onEvent("user_logout")
-            }
+            },
+            onUpdateAsset = { viewModel.updateAsset(it) }
         )
     }
 }
@@ -358,15 +319,19 @@ private fun performLogin(
         }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainAppScreen(
-    role: String,
+    @Suppress("UNUSED_PARAMETER") role: String,
     currentScreen: Screen,
     onNavigate: (Screen) -> Unit,
-    assets: MutableList<Asset>,
+    assets: List<Asset>,
     onAssetAdded: (Asset) -> Unit,
-    onLogout: () -> Unit
+    onLogout: () -> Unit,
+    onUpdateAsset: (Asset) -> Unit
 ) {
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
 
     val navItems = listOf(
         BottomNavItem(Screen.Dashboard, "Home", Icons.Default.Home),
@@ -375,33 +340,65 @@ fun MainAppScreen(
         BottomNavItem(Screen.Reports, "Reports", Icons.Default.Assessment)
     )
 
-    Scaffold(
-        bottomBar = {
-            NavigationBar(containerColor = Color.White) {
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        drawerContent = {
+            ModalDrawerSheet {
+                Spacer(Modifier.height(24.dp))
+                Text("Namma Shaale", modifier = Modifier.padding(16.dp), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Emerald500)
+                HorizontalDivider()
                 navItems.forEach { item ->
-                    val selected = currentScreen::class == item.screen::class
-                    NavigationBarItem(
-                        selected = selected,
-                        onClick = { onNavigate(item.screen) },
-                        icon = { Icon(imageVector = item.icon, contentDescription = item.label) },
+                    NavigationDrawerItem(
                         label = { Text(item.label) },
-                        colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = Color(0xFF2563EB),
-                            selectedTextColor = Color(0xFF2563EB)
-                        )
+                        selected = currentScreen::class == item.screen::class,
+                        onClick = { 
+                            onNavigate(item.screen)
+                            scope.launch { drawerState.close() }
+                        },
+                        icon = { Icon(item.icon, null) },
+                        modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
                     )
                 }
+                Spacer(Modifier.weight(1f))
+                NavigationDrawerItem(
+                    label = { Text("Logout") },
+                    selected = false,
+                    onClick = { onLogout() },
+                    icon = { Icon(Icons.AutoMirrored.Filled.Logout, null) },
+                    modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+                )
+                Spacer(Modifier.height(24.dp))
             }
         }
-    ) { paddingValues ->
-        when (currentScreen) {
-            Screen.Dashboard -> DashboardContent(role = role, padding = paddingValues, onLogout = onLogout, onAuditNow = { onNavigate(Screen.Audit) })
-            Screen.Inventory -> InventoryContent(padding = paddingValues, assets = assets, onAddAssetClick = { onNavigate(Screen.AddAsset) })
-            Screen.AIAssistant -> AIAssistantContent(padding = paddingValues, assets = assets)
-            Screen.Reports -> ReportsContent(padding = paddingValues)
-            Screen.AddAsset -> AddAssetContent(padding = paddingValues, onRegisterAsset = { asset -> onAssetAdded(asset); onNavigate(Screen.Inventory) }, onClose = { onNavigate(Screen.Inventory) })
-            Screen.Audit -> AuditContent(padding = paddingValues, assets = assets, onBack = { onNavigate(Screen.Inventory) })
-            else -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(text = "Screen Not Found", fontSize = 20.sp, fontWeight = FontWeight.Bold) }
+    ) {
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = { Text("Namma Shaale") },
+                    navigationIcon = {
+                        IconButton(onClick = { scope.launch { drawerState.open() } }) {
+                            Icon(Icons.Default.Menu, null)
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
+                )
+            }
+        ) { paddingValues ->
+            when (currentScreen) {
+                Screen.Dashboard -> DashboardContent(
+                    role = role, 
+                    padding = paddingValues, 
+                    assets = assets, 
+                    onLogout = onLogout, 
+                    onAuditNow = { onNavigate(Screen.Audit) }
+                )
+                Screen.Inventory -> InventoryContent(padding = paddingValues, assets = assets, onAddAssetClick = { onNavigate(Screen.AddAsset) })
+                Screen.AIAssistant -> AIAssistantContent(padding = paddingValues, assets = assets)
+                Screen.Reports -> ReportsContent(padding = paddingValues, assets = assets) 
+                Screen.AddAsset -> AddAssetContent(padding = paddingValues, onRegisterAsset = { asset -> onAssetAdded(asset); onNavigate(Screen.Inventory) }, onClose = { onNavigate(Screen.Inventory) })
+                Screen.Audit -> AuditContent(padding = paddingValues, assets = assets, onBack = { onNavigate(Screen.Inventory) }, onUpdateAsset = onUpdateAsset)
+                else -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(text = "Screen Not Found", fontSize = 20.sp, fontWeight = FontWeight.Bold) }
+            }
         }
     }
 }
@@ -414,14 +411,14 @@ fun LoginScreen(
     successMessage: String?,
     errorMessage: String?,
     isLoading: Boolean = false,
-    onMessageDismiss: () -> Unit
+    @Suppress("UNUSED_PARAMETER") onMessageDismiss: () -> Unit
 ) {
     var selectedRole by remember { mutableStateOf("Teacher") }
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
 
-    Box(modifier = Modifier.fillMaxSize().background(Color(0xFF08142E)), contentAlignment = Alignment.Center) {
+    Box(modifier = Modifier.fillMaxSize().background(Color(0xFF064E3B)), contentAlignment = Alignment.Center) {
         Card(
             modifier = Modifier.fillMaxWidth().padding(20.dp),
             shape = RoundedCornerShape(26.dp),
@@ -431,15 +428,15 @@ fun LoginScreen(
                 modifier = Modifier.fillMaxWidth().padding(28.dp).verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(Color(0xFF2563EB))) {
-                    Box(modifier = Modifier.size(72.dp), contentAlignment = Alignment.Center) {
-                        Icon(imageVector = Icons.Default.Shield, contentDescription = null, tint = Color.White, modifier = Modifier.size(40.dp))
+                Card(shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(Emerald500)) {
+                    Box(modifier = Modifier.size(84.dp), contentAlignment = Alignment.Center) {
+                        Icon(imageVector = Icons.Default.Inventory2, contentDescription = null, tint = Color.White, modifier = Modifier.size(48.dp))
                     }
                 }
 
                 Spacer(Modifier.height(24.dp))
-                Text("Namma-Shaale", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
-                Text("School Inventory Access", fontSize = 15.sp, color = Color(0xFF64748B))
+                Text("Namma-Shaale", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF0F172A))
+                Text("Intelligent Asset Management", fontSize = 16.sp, color = Color(0xFF64748B))
 
                 Spacer(Modifier.height(32.dp))
 
@@ -483,7 +480,7 @@ fun LoginScreen(
                     enabled = !isLoading,
                     modifier = Modifier.fillMaxWidth().height(58.dp),
                     shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(Color(0xFF2563EB))
+                    colors = ButtonDefaults.buttonColors(Emerald500)
                 ) {
                     if (isLoading) {
                         CircularProgressIndicator(color = Color.White, modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
@@ -495,7 +492,7 @@ fun LoginScreen(
                 Spacer(Modifier.height(24.dp))
                 Text(
                     "New Teacher? Register here",
-                    color = Color(0xFF2563EB),
+                    color = Emerald500,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.clickable(enabled = !isLoading) { onRegisterClick() }
                 )
@@ -655,11 +652,18 @@ fun RegistrationScreen(
 // ==================== DASHBOARD ====================
 @Composable
 fun DashboardContent(
-    role: String,
+    @Suppress("UNUSED_PARAMETER") role: String,
     padding: PaddingValues,
+    assets: List<Asset>,
     onLogout: () -> Unit,
     onAuditNow: () -> Unit
 ) {
+    // Calculate Dynamic Stats as per PDF requirements
+    val totalAssets = assets.size
+    val workingCount = assets.count { it.status == "Working" }
+    val repairCount = assets.count { it.status == "Needs Repair" }
+    val brokenCount = assets.count { it.status == "Broken" }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -696,7 +700,7 @@ fun DashboardContent(
                         colors = ButtonDefaults.buttonColors(containerColor = Color.Black),
                         modifier = Modifier.height(52.dp)
                     ) {
-                        Icon(imageVector = Icons.Default.Logout, contentDescription = null, tint = Color.White)
+                        Icon(imageVector = Icons.AutoMirrored.Filled.Logout, contentDescription = null, tint = Color.White)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text("Logout", color = Color.White, fontWeight = FontWeight.Bold)
                     }
@@ -733,11 +737,11 @@ fun DashboardContent(
             Spacer(modifier = Modifier.height(12.dp))
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard("Total Assets", "10", Icons.Default.Inventory, Color(0xFF3B82F6))
-            StatCard("Working", "7", Icons.Default.CheckCircle, Color(0xFF22C55E))
-            StatCard("Needs Repair", "2", Icons.Default.Warning, Color(0xFFFB923C))
-            StatCard("Broken / Lost", "1", Icons.Default.Error, Color(0xFFEF4444))
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            StatCard(Modifier.weight(1f), "Total", totalAssets.toString(), Icons.Default.Inventory, Emerald500)
+            StatCard(Modifier.weight(1f), "Working", workingCount.toString(), Icons.Default.CheckCircle, Color(0xFF22C55E))
+            StatCard(Modifier.weight(1f), "Repair", repairCount.toString(), Icons.Default.Build, Amber500)
+            StatCard(Modifier.weight(1f), "Broken", brokenCount.toString(), Icons.Default.Error, Rose500)
         }
 
         Spacer(Modifier.height(24.dp))
@@ -765,13 +769,20 @@ fun DashboardContent(
 }
 
 @Composable
-fun StatCard(title: String, value: String, icon: ImageVector, color: Color) {
-    Card(modifier = Modifier.width(85.dp), shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(Color.White)) {
+fun StatCard(modifier: Modifier = Modifier, title: String, value: String, icon: ImageVector, color: Color) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(20.dp), 
+        colors = CardDefaults.cardColors(Color.White),
+        elevation = CardDefaults.cardElevation(2.dp)
+    ) {
         Column(modifier = Modifier.padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(icon, null, tint = color, modifier = Modifier.size(24.dp))
+            Box(modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(color.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                Icon(icon, null, tint = color, modifier = Modifier.size(20.dp))
+            }
             Spacer(Modifier.height(8.dp))
-            Text(value, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Text(title, fontSize = 12.sp, color = Color.Gray, textAlign = TextAlign.Center)
+            Text(value, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+            Text(title, fontSize = 11.sp, color = Color.Gray, fontWeight = FontWeight.Medium)
         }
     }
 }
@@ -847,8 +858,9 @@ fun AttentionItem(title: String, subtitle: String, status: String) {
 @Composable
 fun AuditContent(
     padding: PaddingValues,
-    assets: MutableList<Asset>,
-    onBack: () -> Unit
+    assets: List<Asset>,
+    onBack: () -> Unit,
+    onUpdateAsset: (Asset) -> Unit
 ) {
     var currentIndex by remember { mutableStateOf(0) }
     var selectedCondition by remember { mutableStateOf("") }
@@ -908,8 +920,7 @@ fun AuditContent(
                             status = selectedCondition,
                             specificIssue = if (selectedCondition == "Needs Repair" || selectedCondition == "Broken") malfunctionPart else ""
                         )
-                        assets[currentIndex] = updatedAsset
-                        syncAssetToFirestore(updatedAsset) // Dynamically sync audit updates
+                        onUpdateAsset(updatedAsset)
                         
                         if (currentIndex < assets.lastIndex) {
                             currentIndex++
@@ -948,7 +959,7 @@ fun AuditOptionCard(title: String, subtitle: String, color: Color, selected: Boo
                 Text(text = title, color = color, fontWeight = FontWeight.Bold)
                 Text(text = subtitle, color = color.copy(alpha = 0.8f), fontSize = 13.sp)
             }
-            Icon(imageVector = Icons.Default.KeyboardArrowRight, contentDescription = null, tint = color)
+            Icon(imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = color)
         }
     }
 }
@@ -1147,26 +1158,26 @@ fun AIAssistantContent(padding: PaddingValues, assets: List<Asset>) {
                     }
                 },
                 modifier = Modifier.size(48.dp).clip(RoundedCornerShape(999.dp)).background(Color(0xFF2563EB))
-            ) { Icon(Icons.Default.Send, contentDescription = null, tint = Color.White) }
+            ) { Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null, tint = Color.White) }
         }
     }
 }
 
 // ==================== REPORTS ====================
 @Composable
-fun ReportsContent(padding: PaddingValues) {
+fun ReportsContent(padding: PaddingValues, assets: List<Asset>) {
     var reportGenerated by remember { mutableStateOf(false) }
 
     Column(modifier = Modifier.fillMaxSize().background(Color(0xFFF1F5F9)).padding(padding).padding(16.dp).verticalScroll(rememberScrollState())) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Column {
                 Text("SDMC Audit Summary", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0F172A))
-                Text("AI generated school inventory analysis", fontSize = 14.sp, color = Color.Gray)
+                Text("Generated for your school", fontSize = 14.sp, color = Color.Gray)
             }
             Button(onClick = { reportGenerated = true }, shape = RoundedCornerShape(12.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB))) {
                 Icon(imageVector = Icons.Default.AutoAwesome, contentDescription = null)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Generate AI Report")
+                Text("Generate Report")
             }
         }
 
@@ -1178,26 +1189,42 @@ fun ReportsContent(padding: PaddingValues) {
                     Icon(imageVector = Icons.Default.Description, contentDescription = null, modifier = Modifier.size(64.dp), tint = Color(0xFF94A3B8))
                     Spacer(modifier = Modifier.height(20.dp))
                     Text("No Audit Report Generated", fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                    Text("Click on 'Generate AI Audit Report'\nto view details.", textAlign = TextAlign.Center, color = Color.Gray)
+                    Text("Click on 'Generate Report'\nto view school health status.", textAlign = TextAlign.Center, color = Color.Gray)
                 }
             }
         } else {
             Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = Color.White), border = BorderStroke(1.dp, Color(0xFFE2E8F0))) {
                 Column(modifier = Modifier.fillMaxWidth().padding(24.dp)) {
-                    Text("Audit Report: Namma-Shaale Inventory", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = Color(0xFF2563EB))
+                    Text("Inventory Status Report", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = Color(0xFF2563EB))
                     Spacer(modifier = Modifier.height(18.dp))
-                    Divider(color = Color(0xFFE2E8F0))
-                    Spacer(modifier = Modifier.height(18.dp))
-                    Text("Date of Audit: Today", color = Color(0xFF334155), fontSize = 14.sp)
-                    Text("Auditor: Expert Education Asset Auditor", color = Color(0xFF334155), fontSize = 14.sp)
+                    Text("Total Managed Assets: ${assets.size}", fontWeight = FontWeight.Bold)
+                    Text("Assets needing SDMC attention: ${assets.count { it.status != "Working" }}", color = Color.Red)
+                    
                     Spacer(modifier = Modifier.height(24.dp))
-                    Divider()
+                    HorizontalDivider()
                     Spacer(modifier = Modifier.height(20.dp))
-                    Text("1. Executive Summary", color = Color(0xFF2563EB), fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                    
+                    Text("1. Detailed Condition Summary", color = Color(0xFF2563EB), fontWeight = FontWeight.Bold, fontSize = 20.sp)
                     Spacer(modifier = Modifier.height(14.dp))
-                    Text("This report provides a comprehensive analysis of the educational assets currently managed under the Namma-Shaale Inventory.", lineHeight = 22.sp, color = Color(0xFF334155))
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text("Overall Resource Health is Good.", color = Color(0xFF2563EB), fontWeight = FontWeight.Bold)
+                    
+                    assets.filter { it.status != "Working" }.forEach { asset ->
+                        Text("• ${asset.name} (${asset.serial}): ${asset.status.uppercase()}", color = Color.DarkGray)
+                        if (asset.specificIssue.isNotEmpty()) {
+                            Text("  Issue: ${asset.specificIssue}", fontSize = 12.sp, color = Color.Gray)
+                        }
+                        Spacer(modifier = Modifier.height(8.dp))
+                    }
+
+                    Spacer(modifier = Modifier.height(32.dp))
+                    Button(
+                        onClick = { /* In a real app, use Intent.ACTION_SEND */ },
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color.Black)
+                    ) {
+                        Icon(Icons.Default.Share, null)
+                        Spacer(Modifier.width(8.dp))
+                        Text("Share Summary PDF")
+                    }
                 }
             }
         }
@@ -1212,12 +1239,37 @@ fun RowScope.LoginRoleSelector(role: String, selectedRole: String, onSelect: (St
         modifier = Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).background(if (isSelected) Color.White else Color.Transparent).clickable { onSelect(role) }.padding(vertical = 12.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(role, color = if (isSelected) Color(0xFF2563EB) else Color(0xFF64748B), fontWeight = FontWeight.Bold)
+        Text(role, color = if (isSelected) Emerald500 else Color(0xFF64748B), fontWeight = FontWeight.Bold)
     }
 }
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun PreviewApp() {
-    NammaShaaleTheme { NammaShaaleApp() }
+    NammaShaaleTheme { 
+        LoginScreen(
+            onLogin = { _, _, _ -> },
+            onRegisterClick = {},
+            successMessage = null,
+            errorMessage = null,
+            onMessageDismiss = {}
+        )
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun PreviewDashboard() {
+    NammaShaaleTheme {
+        DashboardContent(
+            role = "Teacher",
+            padding = PaddingValues(0.dp),
+            assets = listOf(
+                Asset("Microscope", "SN1", "LAB", "Working"),
+                Asset("Football", "SN2", "SPORTS", "Needs Repair")
+            ),
+            onLogout = {},
+            onAuditNow = {}
+        )
+    }
 }

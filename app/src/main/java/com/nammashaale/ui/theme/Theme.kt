@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 private val LightColorScheme = lightColorScheme(
-    primary = Blue600,
+    primary = Emerald500,
     secondary = Slate500,
     tertiary = Slate900,
     background = Slate100,

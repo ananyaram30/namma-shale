@@ -355,9 +355,8 @@ int style TextAppearance_Compat_Notification_Time 0x7f0b0006
 int style TextAppearance_Compat_Notification_Title 0x7f0b0007
 int style Theme_Hidden 0x7f0b0008
 int style Theme_NammaShaale 0x7f0b0009
-int style Theme_PlayCore_Transparent 0x7f0b000a
-int style Widget_Compat_NotificationActionContainer 0x7f0b000b
-int style Widget_Compat_NotificationActionText 0x7f0b000c
+int style Widget_Compat_NotificationActionContainer 0x7f0b000a
+int style Widget_Compat_NotificationActionText 0x7f0b000b
 int[] styleable Capability { 0x7f010013, 0x7f010015 }
 int styleable Capability_queryPatterns 0
 int styleable Capability_shortcutMatchRequired 1
@@ -410,4 +409,5 @@ int[] styleable SignInButton { 0x7f010001, 0x7f010003, 0x7f010014 }
 int styleable SignInButton_buttonSize 0
 int styleable SignInButton_colorScheme 1
 int styleable SignInButton_scopeUris 2
-int xml image_share_filepaths 0x7f0d0000
+int xml ga_ad_services_config 0x7f0d0000
+int xml image_share_filepaths 0x7f0d0001

@@ -1,3 +1,0 @@
-C:\Users\Adithi Shridhara\Downloads\NammaShaaleFinalFirebase\app\src\main\java\com\nammashaale\ui\theme\Theme.kt
-C:\Users\Adithi Shridhara\Downloads\NammaShaaleFinalFirebase\app\src\main\java\com\nammashaale\MainActivity.kt
-C:\Users\Adithi Shridhara\Downloads\NammaShaaleFinalFirebase\app\src\main\java\com\nammashaale\ui\theme\Color.kt
